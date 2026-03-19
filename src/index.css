@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-buzz-bg: #0c0a09;
+  --color-buzz-surface: #1a1714;
+  --color-buzz-elevated: #272220;
+  --color-buzz-gold: #c8a04c;
+  --color-buzz-gold-bright: #edd98a;
+  --color-buzz-gold-muted: #9d7434;
+  --color-buzz-cream: #f8f3ea;
+  --color-buzz-stone: #a09890;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-buzz-bg);
+  color: var(--color-buzz-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-buzz-gold) 35%, transparent);
+  color: var(--color-buzz-cream);
+}
+
+/* Display font ligatures & kerning */
+.font-display {
+  font-feature-settings: 'liga' 1, 'calt' 1, 'kern' 1;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    color-mix(in oklab, var(--color-buzz-gold-bright) 18%, transparent) 40%,
+    color-mix(in oklab, var(--color-buzz-gold) 32%, transparent) 50%,
+    color-mix(in oklab, var(--color-buzz-gold-bright) 18%, transparent) 60%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 10s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: color-mix(in oklab, #faf6ef 5%, transparent);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid color-mix(in oklab, var(--color-buzz-gold) 16%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, black 50%, transparent) inset,
+    0 1px 0 color-mix(in oklab, var(--color-buzz-gold-bright) 9%, transparent) inset,
+    0 32px 96px -32px color-mix(in oklab, black 70%, transparent);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(
+    130deg,
+    var(--color-buzz-gold-bright) 0%,
+    var(--color-buzz-gold) 45%,
+    var(--color-buzz-gold-muted) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle cream-to-stone gradient text for secondary headings */
+.text-gradient-cream {
+  background: linear-gradient(
+    135deg,
+    var(--color-buzz-cream) 30%,
+    color-mix(in oklab, var(--color-buzz-cream) 65%, var(--color-buzz-stone)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
